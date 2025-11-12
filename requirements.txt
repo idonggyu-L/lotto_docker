@@ -1,0 +1,8 @@
+asgiref==3.10.0
+django==5.2.7
+pip==25.2
+setuptools==80.9.0
+sqlparse==0.5.
+typing-extensions==4.15.0
+wheel==0.45.1
+

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로또 당첨 확인</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', 'Noto Sans KR', sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 40px 50px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #1a73e8;
+      font-size: 1.8em;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      color: #5f6368;
+      font-size: 0.95em;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 1em;
+      outline: none;
+      transition: border 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus {
+      border: 1px solid #1a73e8;
+      box-shadow: 0 0 4px rgba(26,115,232,0.3);
+    }
+
+    button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #1a73e8;
+      color: white;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 1em;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1558c0;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #f1f3f4;
+      font-size: 1em;
+      color: #202124;
+    }
+
+    .result h3 {
+      margin-top: 0;
+      color: #1a73e8;
+    }
+
+    .highlight {
+      color: #34a853;
+      font-weight: 600;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>로또 당첨 확인</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      <label>회차 번호:</label>
+      <input type="text" name="round" placeholder="예: 1">
+
+      <label>내 번호 (쉼표로 구분):</label>
+      <input type="text" name="numbers" placeholder="예: 1,5,9,22,33,44">
+
+      <button type="submit">결과 확인</button>
+    </form>
+
+    {% if result %}
+      <div class="result">
+        <h3>결과</h3>
+        <p>
+          <b>{{ result.round }}회차</b><br>
+          내 번호: <span class="highlight">{{ result.numbers }}</span><br>
+          당첨번호: {{ result.winning }} + (보너스 {{ result.bonus }})<br>
+          <br>
+          <b>등수: {{ result.tier }}</b>
+        </p>
+      </div>
+    {% endif %}
+
+    <a href="/">← 홈으로 돌아가기</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로또 구매</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', 'Noto Sans KR', sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 40px 50px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #1a73e8;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+
+    label {
+      color: #5f6368;
+      font-size: 0.95em;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 1em;
+      box-sizing: border-box;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      border: 1px solid #1a73e8;
+      box-shadow: 0 0 4px rgba(26,115,232,0.3);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #1a73e8;
+      color: white;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #1558c0;
+    }
+
+    .btn-secondary {
+      background-color: #34a853;
+    }
+
+    .btn-secondary:hover {
+      background-color: #2a8943;
+    }
+
+    .divider {
+      margin: 25px 0;
+      color: #999;
+      font-size: 0.9em;
+      position: relative;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      width: 40%;
+      height: 1px;
+      background: #ddd;
+      top: 50%;
+    }
+
+    .divider::before {
+      left: 0;
+    }
+
+    .divider::after {
+      right: 0;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>로또 구매</h2>
+
+    <!-- 수동 구매 -->
+    <form method="post">
+      {% csrf_token %}
+      <label>번호 입력 (쉼표로 구분된 6개 숫자):</label><br>
+      <input type="text" name="numbers" placeholder="예: 1,5,9,22,33,44"><br>
+      <button type="submit" class="btn">수동 구매</button>
+    </form>
+
+    <div class="divider">또는</div>
+
+    <!-- 자동 구매 -->
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="auto" class="btn btn-secondary">자동 구매</button>
+    </form>
+
+    <a href="/">← 홈으로 돌아가기</a>
+  </div>
+
+</body>
+</html>
